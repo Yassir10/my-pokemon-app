@@ -1,0 +1,28 @@
+<div class="container">
+  <h1>PokéApp</h1>
+  <p class="subtitle">Browse Pokémon and view detailed information.</p>
+  <div class="pokemon-list-wrapper">
+    <p-dataview [value]="(pokemons$ | async) ?? []" layout="list">
+      <ng-template #list let-pokemons>
+        <div class="pokemon-list">
+          @for (pokemon of pokemons; track pokemon.id) {
+            <div class="pokemon-item" [routerLink]="['/pokemon', pokemon.id]">
+              <img [src]="pokemon.image" [alt]="pokemon.name" width="72" height="72" />
+              <span>{{ pokemon.name }}</span>
+            </div>
+          }
+        </div>
+      </ng-template>
+    </p-dataview>
+  </div>
+  <div class="button-container flex justify-center">
+    <p-button label="Random Pokemon" [routerLink]="['/random']" />
+    <p-button
+      class="load-button"
+      label="Load more"
+      (onClick)="loadMore()"
+      [disabled]="loading$ | async"
+    ></p-button>
+  </div>
+</div>
+

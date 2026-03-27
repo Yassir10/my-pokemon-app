@@ -1,0 +1,55 @@
+.pokemon-details-page {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1rem;
+
+  #back-button {
+    margin-bottom: 10rem;
+  }
+
+  p-card {
+    margin-top: 1rem;
+  }
+
+}
+
+.pokemon-header {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 1rem;
+}
+
+.pokemon-image {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.pokemon-info p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.pokemon-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}

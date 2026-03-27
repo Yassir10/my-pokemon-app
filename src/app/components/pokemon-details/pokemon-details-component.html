@@ -1,0 +1,48 @@
+@if (pokemon$ | async; as pokemon) {
+  <div class="pokemon-details-page">
+    <p-button
+      id="back-button"
+      label="Back"
+      icon="pi pi-arrow-left"
+      [routerLink]="['/pokemon']"
+      severity="secondary"
+      styleClass="mb-3"
+    ></p-button>
+
+    <p-card>
+      <ng-template pTemplate="header">
+        <div class="pokemon-header">
+          <img
+            [src]="pokemon.image"
+            [alt]="pokemon.name"
+            class="pokemon-image"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="title">
+        {{ pokemon.name | titlecase }}
+      </ng-template>
+
+      <ng-template pTemplate="subtitle">
+        #{{ pokemon.id }}
+      </ng-template>
+
+      <p><strong>Types:</strong></p>
+      <div class="pokemon-types">
+        <p-tag
+          *ngFor="let type of pokemon.types"
+          [value]="type"
+        ></p-tag>
+      </div>
+
+      <p-divider></p-divider>
+
+      <div class="pokemon-info">
+        <p><strong>Height:</strong> {{ pokemon.height / 10 }} m</p>
+        <p><strong>Weight:</strong> {{ pokemon.weight / 10 }} kg</p>
+      </div>
+    </p-card>
+  </div>
+
+}
